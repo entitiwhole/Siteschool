@@ -3,6 +3,9 @@ import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
 import { NEWS } from "../data/news.js";
 import { USEFUL } from "../data/links.js";
+import schoolImg from "../assets/2.webp";
+import nameImg from "../assets/15.webp";
+import classImg from "../assets/980.webp";
 
 const sections = [
   { title: "Ученикам", text: "Мероприятия, объединения, олимпиады и школьные клубы.", to: "/news" },
@@ -14,21 +17,35 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <div className="container">
-          <motion.h1
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
+        <div className="container hero-grid">
+          <div>
+            <motion.h1
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              Портал МБОУ «Малосалаирская СОШ»
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3, duration: 0.6 }}
+            >
+              Новости, руководство, документы и контакты — всё в одном месте.
+            </motion.p>
+            <div className="hero-actions">
+              <Link to="/news" className="hero-btn">Новости школы</Link>
+              <Link to="/contacts#feedback" className="hero-btn hero-btn-ghost">Написать обращение</Link>
+            </div>
+          </div>
+          <motion.img
+            className="hero-photo"
+            src={schoolImg}
+            alt="Здание МБОУ «Малосалаирская СОШ»"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-          >
-            Добро пожаловать на портал школы
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          >
-            Новости, руководство, документы и контакты — всё в одном месте.
-          </motion.p>
+          />
         </div>
       </section>
 
@@ -44,6 +61,14 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="container">
+        <Reveal>
+          <figure className="name-banner">
+            <img src={nameImg} alt="Наша школа носит имя Никитенко Ивана Павловича" loading="lazy" />
+          </figure>
+        </Reveal>
       </section>
 
       <section className="container">
@@ -65,6 +90,7 @@ export default function Home() {
             {NEWS.slice(0, 3).map((n, i) => (
               <Reveal key={n.id} delay={i * 0.1}>
                 <article className="card">
+                  {i === 0 && <img className="card-img" src={classImg} alt="Урок в школе" loading="lazy" />}
                   <p className="date">{n.date}</p>
                   <h3>{n.title}</h3>
                   <p>{n.text}</p>
