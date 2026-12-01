@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { GOV_LINKS } from "../data/links.js";
+import ErrorBoundary from "./ErrorBoundary.jsx";
 
 const links = [
   { to: "/", label: "Главная", end: true },
@@ -70,7 +71,7 @@ export default function Layout({ children }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
         >
-          {children}
+          <ErrorBoundary key={location.pathname}>{children}</ErrorBoundary>
         </motion.main>
       </AnimatePresence>
 
