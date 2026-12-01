@@ -1,7 +1,7 @@
 :root {
   --primary: #005ca9;
   --primary-dark: #003f73;
-  --bg: #f5f7fa;
+  --bg: #f6f3ec;
   --text: #1d2733;
   --muted: #5b6776;
   --card: #ffffff;
@@ -76,11 +76,11 @@ main { min-height: 70vh; padding-bottom: 20px; }
 
 /* Баннер */
 .hero {
-  background: var(--primary-dark);
+  background: var(--primary);
   color: #fff;
   padding: 48px 0;
 }
-.hero h1 { margin-top: 0; font-size: clamp(2rem, 4vw + 0.5rem, 3.4rem); font-weight: 700; letter-spacing: -0.03em; }
+.hero h1 { margin-top: 0; font-size: clamp(2.1rem, 4.6vw + 0.5rem, 3.9rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; text-transform: uppercase; }
 .hero p { font-size: 1.1rem; margin: 0; opacity: 0.95; }
 
 /* Карточки */
