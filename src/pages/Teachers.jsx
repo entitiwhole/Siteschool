@@ -67,7 +67,6 @@ export default function Teachers() {
               <h3>{t.name}</h3>
               <p>{t.position}</p>
               <p>Предмет: {t.subject}</p>
-              <p>Классы: {t.classes}</p>
             </motion.div>
           ))}
         </AnimatePresence>
