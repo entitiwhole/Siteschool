@@ -50,13 +50,16 @@ export default function Home() {
       </section>
 
       <section className="container">
-        <h2>Выберите раздел</h2>
+        <p className="eyebrow">Разделы портала</p>
+        <h2>Выберите, что вам нужно</h2>
         <div className="cards">
           {sections.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.1}>
-              <Link className="card card-link" to={s.to}>
+              <Link className="card card-link tile" to={s.to}>
+                <span className="tile-num">0{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
+                <span className="tile-arrow" aria-hidden="true">→</span>
               </Link>
             </Reveal>
           ))}
@@ -85,6 +88,7 @@ export default function Home() {
 
       <section className="container news-layout">
         <div>
+          <p className="eyebrow">Школьная жизнь</p>
           <h2>Последние новости</h2>
           <div className="cards">
             {NEWS.slice(0, 3).map((n, i) => (

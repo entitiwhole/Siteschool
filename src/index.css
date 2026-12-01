@@ -99,6 +99,15 @@ main { min-height: 70vh; padding-bottom: 20px; }
   transition: transform 0.2s, border-color 0.2s;
 }
 .card-link { display: block; text-decoration: none; }
+.eyebrow {
+  margin: 0 0 4px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--primary);
+}
+.tile { position: relative; min-height: 190px; display: flex; flex-direction: column; padding: 22px; }
+.tile-num { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile h3 { margin-top: auto; font-size: 1.3rem; }
+.tile-arrow { position: absolute; right: 20px; top: 18px; font-size: 1.4rem; color: var(--primary); transition: transform 0.2s; }
+.tile:hover .tile-arrow { transform: translateX(4px); }
 .card-link:hover,
 .card:hover { transform: translateY(-2px); border-color: var(--primary); }
 .card p { margin: 0.3em 0; color: var(--muted); }
