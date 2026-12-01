@@ -75,17 +75,34 @@ export default function Layout({ children }) {
       </AnimatePresence>
 
       <footer className="site-footer">
-        <div className="container">
+        <div className="container footer-grid">
+          <div>
+            <h2>Разделы</h2>
+            <ul>
+              {links.map((l) => (
+                <li key={l.to}><Link to={l.to}>{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2>Контакты</h2>
+            <p>652774, Кемеровская область — Кузбасс, Гурьевский район, с. Малая Салаирка, ул. Трактовая, 1а</p>
+            <p>+7 (384) 633 1267</p>
+            <p>malaya.school@mail.ru</p>
+          </div>
+          <div>
+            <h2>Полезные ссылки</h2>
+            <ul>
+              {GOV_LINKS.map((g) => (
+                <li key={g.href}>
+                  <a href={g.href} target="_blank" rel="noopener noreferrer">{g.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="container footer-bottom">
           <p>МБОУ «Малосалаирская средняя общеобразовательная школа»</p>
-          <p>652774, Кемеровская область — Кузбасс, Гурьевский район, с. Малая Салаирка, ул. Трактовая, 1а</p>
-          <p>Тел.: +7 (384) 633 1267 · malaya.school@mail.ru</p>
-          <ul className="gov-links">
-            {GOV_LINKS.map((g) => (
-              <li key={g.href}>
-                <a href={g.href} target="_blank" rel="noopener noreferrer">{g.title}</a>
-              </li>
-            ))}
-          </ul>
         </div>
       </footer>
     </>
