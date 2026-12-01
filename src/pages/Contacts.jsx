@@ -29,7 +29,7 @@ export default function Contacts() {
         </Reveal>
       </div>
 
-      <h2>Обращение в школу</h2>
+      <h2 id="feedback">Обращение в школу</h2>
       <form className="contact-form" onSubmit={handleSubmit}>
         <label>ФИО <input type="text" name="name" required /></label>
         <label>Телефон <input type="tel" name="phone" required /></label>

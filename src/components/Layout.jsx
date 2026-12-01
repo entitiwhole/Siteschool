@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { GOV_LINKS } from "../data/links.js";
 
 const links = [
   { to: "/", label: "Главная", end: true },
@@ -13,6 +14,12 @@ const links = [
 export default function Layout({ children }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const [largeText, setLargeText] = useState(() => localStorage.getItem("largeText") === "1");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("large-text", largeText);
+    localStorage.setItem("largeText", largeText ? "1" : "0");
+  }, [largeText]);
 
   return (
     <>
@@ -21,14 +28,24 @@ export default function Layout({ children }) {
           <Link to="/" className="logo" onClick={() => setOpen(false)}>
             МБОУ «Малосалаирская СОШ»
           </Link>
-          <button
-            className="menu-toggle"
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? "✕" : "☰"}
-          </button>
+          <div className="header-actions">
+            <button
+              className="text-toggle"
+              aria-pressed={largeText}
+              aria-label="Увеличить шрифт"
+              onClick={() => setLargeText(!largeText)}
+            >
+              Аа
+            </button>
+            <button
+              className="menu-toggle"
+              aria-label={open ? "Закрыть меню" : "Открыть меню"}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? "✕" : "☰"}
+            </button>
+          </div>
           <nav className={`main-nav ${open ? "open" : ""}`}>
             {links.map((l) => (
               <NavLink
@@ -62,6 +79,13 @@ export default function Layout({ children }) {
           <p>МБОУ «Малосалаирская средняя общеобразовательная школа»</p>
           <p>652774, Кемеровская область — Кузбасс, Гурьевский район, с. Малая Салаирка, ул. Трактовая, 1а</p>
           <p>Тел.: +7 (384) 633 1267 · malaya.school@mail.ru</p>
+          <ul className="gov-links">
+            {GOV_LINKS.map((g) => (
+              <li key={g.href}>
+                <a href={g.href} target="_blank" rel="noopener noreferrer">{g.title}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </footer>
     </>

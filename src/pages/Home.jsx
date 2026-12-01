@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Reveal from "../components/Reveal.jsx";
 import { NEWS } from "../data/news.js";
+import { USEFUL } from "../data/links.js";
 
 const sections = [
   { title: "Ученикам", text: "Мероприятия, объединения, олимпиады и школьные клубы.", to: "/news" },
@@ -46,19 +47,41 @@ export default function Home() {
       </section>
 
       <section className="container">
-        <h2>Последние новости</h2>
-        <div className="cards">
-          {NEWS.slice(0, 3).map((n, i) => (
-            <Reveal key={n.id} delay={i * 0.1}>
-              <article className="card">
-                <p className="date">{n.date}</p>
-                <h3>{n.title}</h3>
-                <p>{n.text}</p>
-              </article>
-            </Reveal>
-          ))}
+        <Reveal>
+          <div className="feedback">
+            <div>
+              <h2>Есть предложение, как сделать школу лучше?</h2>
+              <p>Напишите о проблеме или идее — администрация ответит на обращение.</p>
+            </div>
+            <Link to="/contacts#feedback" className="feedback-btn">Написать обращение</Link>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="container news-layout">
+        <div>
+          <h2>Последние новости</h2>
+          <div className="cards">
+            {NEWS.slice(0, 3).map((n, i) => (
+              <Reveal key={n.id} delay={i * 0.1}>
+                <article className="card">
+                  <p className="date">{n.date}</p>
+                  <h3>{n.title}</h3>
+                  <p>{n.text}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          <Link to="/news" className="more-link">Все новости →</Link>
         </div>
-        <Link to="/news" className="more-link">Все новости →</Link>
+        <aside className="useful">
+          <h2>Полезное</h2>
+          <ul>
+            {USEFUL.map((u) => (
+              <li key={u.title}><Link to={u.to}>{u.title}</Link></li>
+            ))}
+          </ul>
+        </aside>
       </section>
     </>
   );

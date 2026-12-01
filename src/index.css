@@ -52,6 +52,7 @@ main { min-height: 70vh; padding-bottom: 20px; }
   min-height: 60px;
   flex-wrap: wrap;
 }
+.header-actions { display: flex; align-items: center; gap: 12px; }
 .logo { color: #fff; font-weight: 700; text-decoration: none; }
 .main-nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .main-nav a {
@@ -104,6 +105,34 @@ main { min-height: 70vh; padding-bottom: 20px; }
 .card .date { font-size: 0.9rem; }
 .director { border-left: 5px solid var(--primary); }
 
+.news-layout { display: grid; grid-template-columns: 1fr 320px; gap: 32px; align-items: start; }
+.news-layout .cards { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.feedback {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 28px; border-radius: var(--radius); background: var(--surface-soft, #f2f6fb);
+  border-left: 5px solid var(--primary); margin-top: 24px;
+}
+.feedback h2 { margin: 0 0 6px; font-size: 1.4rem; }
+.feedback p { margin: 0; color: var(--muted); }
+.feedback-btn {
+  background: var(--primary); color: #fff; padding: 12px 22px; border-radius: var(--radius);
+  text-decoration: none; font-weight: 600; white-space: nowrap;
+}
+.feedback-btn:hover { background: var(--primary-dark); }
+.useful { background: var(--primary-dark); color: #fff; border-radius: var(--radius); padding: 24px; }
+.useful h2 { color: #fff; margin-top: 0; font-size: 1.4rem; }
+.useful ul { list-style: none; margin: 0; padding: 0; }
+.useful li { border-top: 1px solid rgba(255, 255, 255, 0.2); padding: 10px 0; font-size: 0.95rem; }
+.useful a { color: #fff; text-decoration: none; }
+.useful a:hover { text-decoration: underline; }
+.text-toggle {
+  background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius); padding: 6px 12px; font-weight: 600; cursor: pointer;
+}
+.text-toggle[aria-pressed="true"] { background: #fff; color: var(--primary-dark); }
+.large-text { font-size: 118%; }
+.gov-links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; gap: 16px; flex-wrap: wrap; }
+.gov-links a { color: #fff; }
 .more-link { display: inline-block; margin-top: 8px; font-weight: 600; }
 
 /* Формы */
@@ -146,6 +175,7 @@ input, select, textarea {
 /* Мобильная версия */
 @media (max-width: 760px) {
   .menu-toggle { display: block; }
+  .news-layout { grid-template-columns: 1fr; }
   .main-nav {
     display: none;
     width: 100%;
