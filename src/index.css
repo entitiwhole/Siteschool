@@ -19,17 +19,15 @@ body {
   background: var(--bg);
 }
 
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.loading { padding: 40px 0; color: var(--muted); }
 
 a { color: var(--primary); }
-
 h1 { font-size: 2rem; margin: 1.2em 0 0.5em; }
 h2 { font-size: 1.5rem; margin: 1.6em 0 0.6em; }
 h3 { font-size: 1.15rem; margin: 0 0 0.4em; }
+
+main { min-height: 70vh; padding-bottom: 20px; }
 
 /* Шапка */
 .site-header {
@@ -46,17 +44,14 @@ h3 { font-size: 1.15rem; margin: 0 0 0.4em; }
   min-height: 60px;
   flex-wrap: wrap;
 }
-.logo {
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-}
+.logo { color: #fff; font-weight: 700; text-decoration: none; }
 .main-nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .main-nav a {
   color: #fff;
   text-decoration: none;
   padding: 6px 0;
   border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
 }
 .main-nav a:hover,
 .main-nav a.active { border-bottom-color: #fff; }
@@ -70,14 +65,21 @@ h3 { font-size: 1.15rem; margin: 0 0 0.4em; }
   cursor: pointer;
 }
 
-/* Главный баннер */
+/* Баннер */
 .hero {
   background: linear-gradient(120deg, var(--primary), var(--primary-dark));
+  background-size: 200% 200%;
+  animation: gradient-shift 12s ease infinite;
   color: #fff;
   padding: 48px 0;
 }
 .hero h1 { margin-top: 0; font-size: 2.2rem; }
-.hero p { font-size: 1.1rem; margin: 0; opacity: .95; }
+.hero p { font-size: 1.1rem; margin: 0; opacity: 0.95; }
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
 
 /* Карточки */
 .cards {
@@ -87,26 +89,23 @@ h3 { font-size: 1.15rem; margin: 0 0 0.4em; }
   margin: 12px 0;
 }
 .card {
-  display: block;
   background: var(--card);
   border-radius: var(--radius);
   padding: 18px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   color: var(--text);
-  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-a.card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+.card-link { display: block; text-decoration: none; }
+.card-link:hover,
+.card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
 .card p { margin: 0.3em 0; color: var(--muted); }
-.card .date { font-size: .9rem; }
-
-.director-block .director { border-left: 5px solid var(--primary); }
-
-.list { padding-left: 20px; }
-.list li { margin-bottom: 6px; }
+.card .date { font-size: 0.9rem; }
+.director { border-left: 5px solid var(--primary); }
 
 .more-link { display: inline-block; margin-top: 8px; font-weight: 600; }
 
-/* Фильтры и формы */
+/* Формы */
 .filters { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
 input, select, textarea {
   font: inherit;
@@ -127,17 +126,17 @@ input, select, textarea {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition: background 0.2s;
 }
 .contact-form button:hover { background: var(--primary-dark); }
-.note, .empty { color: var(--muted); font-size: .95rem; }
+.note, .empty { color: var(--muted); font-size: 0.95rem; }
 
 /* Подвал */
 .site-footer {
   background: #1d2733;
   color: #d6dde6;
-  margin-top: 40px;
   padding: 24px 0;
-  font-size: .95rem;
+  font-size: 0.95rem;
 }
 .site-footer p { margin: 4px 0; }
 
@@ -157,4 +156,10 @@ input, select, textarea {
   .main-nav a { padding: 10px 0; border-bottom: 0; }
   .hero h1 { font-size: 1.6rem; }
   input, select, textarea { min-width: 0; width: 100%; }
+}
+
+/* Уважение к настройкам «уменьшить анимацию» */
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  .card, .card-link, .main-nav a { transition: none; }
 }

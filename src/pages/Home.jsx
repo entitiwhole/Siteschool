@@ -1,0 +1,65 @@
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import Reveal from "../components/Reveal.jsx";
+import { NEWS } from "../data/news.js";
+
+const sections = [
+  { title: "Ученикам", text: "Мероприятия, объединения, олимпиады и школьные клубы.", to: "/news" },
+  { title: "Родителям", text: "Приём в школу, питание, документы и обращения.", to: "/contacts" },
+  { title: "Учителям и руководству", text: "Состав педагогического коллектива и администрации.", to: "/teachers" },
+];
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div className="container">
+          <motion.h1
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            Добро пожаловать на портал школы
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+          >
+            Новости, руководство, документы и контакты — всё в одном месте.
+          </motion.p>
+        </div>
+      </section>
+
+      <section className="container">
+        <h2>Выберите раздел</h2>
+        <div className="cards">
+          {sections.map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.1}>
+              <Link className="card card-link" to={s.to}>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="container">
+        <h2>Последние новости</h2>
+        <div className="cards">
+          {NEWS.slice(0, 3).map((n, i) => (
+            <Reveal key={n.id} delay={i * 0.1}>
+              <article className="card">
+                <p className="date">{n.date}</p>
+                <h3>{n.title}</h3>
+                <p>{n.text}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Link to="/news" className="more-link">Все новости →</Link>
+      </section>
+    </>
+  );
+}
