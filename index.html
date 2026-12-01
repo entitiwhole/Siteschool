@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>МБОУ «Малосалаирская СОШ» — портал школы</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">МБОУ «Малосалаирская СОШ»</a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О школе</a>
+        <a href="teachers.html">Учителя и руководство</a>
+        <a href="news.html">Новости</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Добро пожаловать на портал школы</h1>
+        <p>Расписание, новости, документы и контакты — всё в одном месте.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2>Выберите раздел</h2>
+      <div class="cards">
+        <a class="card" href="#students">
+          <h3>Ученикам</h3>
+          <p>Расписание звонков, мероприятия, объединения и олимпиады.</p>
+        </a>
+        <a class="card" href="#parents">
+          <h3>Родителям</h3>
+          <p>Документы, приём в школу, питание, льготы и обращения.</p>
+        </a>
+        <a class="card" href="teachers.html">
+          <h3>Учителям и руководству</h3>
+          <p>Состав педагогического коллектива и администрации.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="container" id="students">
+      <h2>Ученикам</h2>
+      <ul class="list">
+        <li>Расписание уроков и звонков — уточняйте у классного руководителя.</li>
+        <li>Школьный спортивный клуб «Сибиряк», театр, медиацентр, ЮИД «Зебра».</li>
+        <li>Движение Первых, Юнармия, программа «Орлята России».</li>
+      </ul>
+    </section>
+
+    <section class="container" id="parents">
+      <h2>Родителям</h2>
+      <ul class="list">
+        <li>Приём и перевод учащихся, вакантные места — через секретариат школы.</li>
+        <li>Организация питания, льготы на проезд и выпускникам.</li>
+        <li>Телефоны доверия и приёмные по вопросам образования.</li>
+      </ul>
+    </section>
+
+    <section class="container news-preview">
+      <h2>Последние новости</h2>
+      <div id="news-list" class="cards"></div>
+      <a href="news.html" class="more-link">Все новости →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>МБОУ «Малосалаирская средняя общеобразовательная школа»</p>
+      <p>652774, Кемеровская область — Кузбасс, Гурьевский район, с. Малая Салаирка, ул. Трактовая, 1а</p>
+      <p>Тел.: +7 (384) 633 1267 · malaya.school@mail.ru</p>
+    </div>
+  </footer>
+
+  <script src="js/news.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
