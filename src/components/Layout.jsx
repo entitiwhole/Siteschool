@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { GOV_LINKS } from "../data/links.js";
 import ErrorBoundary from "./ErrorBoundary.jsx";
+import AccessPanel from "./AccessPanel.jsx";
 import logoImg from "../assets/1235.webp";
 
 const links = [
@@ -16,12 +17,7 @@ const links = [
 export default function Layout({ children }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const [largeText, setLargeText] = useState(() => localStorage.getItem("largeText") === "1");
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("large-text", largeText);
-    localStorage.setItem("largeText", largeText ? "1" : "0");
-  }, [largeText]);
+  const [access, setAccess] = useState(false);
 
   return (
     <>
@@ -34,9 +30,10 @@ export default function Layout({ children }) {
           <div className="header-actions">
             <button
               className="text-toggle"
-              aria-pressed={largeText}
-              aria-label="Увеличить шрифт"
-              onClick={() => setLargeText(!largeText)}
+              aria-expanded={access}
+              aria-controls="a11y-panel"
+              aria-label="Версия для слабовидящих"
+              onClick={() => setAccess(!access)}
             >
               Аа
             </button>
@@ -64,6 +61,10 @@ export default function Layout({ children }) {
           </nav>
         </div>
       </header>
+
+      <div id="a11y-panel">
+        <AccessPanel open={access} />
+      </div>
 
       <AnimatePresence mode="wait">
         <motion.main
