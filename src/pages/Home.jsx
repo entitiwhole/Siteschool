@@ -36,6 +36,7 @@ export default function Home() {
             <div className="hero-actions">
               <Link to="/news" className="hero-btn">Новости школы</Link>
               <Link to="/contacts#feedback" className="hero-btn hero-btn-ghost">Написать обращение</Link>
+              <Link to="/teachers" className="hero-badge" aria-label="Учителя и руководство">Учителя →</Link>
             </div>
           </div>
           <motion.img
