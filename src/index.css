@@ -65,6 +65,8 @@ main { min-height: 70vh; padding-bottom: 20px; }
   color: var(--ink); font-family: var(--font-head); font-weight: 700;
   font-size: 0.95rem; text-decoration: none; text-transform: uppercase;
 }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-img { height: 44px; width: auto; display: block; }
 .main-nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .main-nav a {
   color: var(--ink);

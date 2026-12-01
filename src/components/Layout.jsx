@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { GOV_LINKS } from "../data/links.js";
 import ErrorBoundary from "./ErrorBoundary.jsx";
+import logoImg from "../assets/1235.webp";
 
 const links = [
   { to: "/", label: "Главная", end: true },
@@ -27,7 +28,8 @@ export default function Layout({ children }) {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="logo" onClick={() => setOpen(false)}>
-            МБОУ «Малосалаирская СОШ»
+            <img src={logoImg} alt="" className="logo-img" width="44" height="44" />
+            <span>МБОУ «Малосалаирская СОШ»</span>
           </Link>
           <div className="header-actions">
             <button
