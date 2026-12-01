@@ -5,7 +5,6 @@ import { NEWS } from "../data/news.js";
 import { USEFUL } from "../data/links.js";
 import schoolImg from "../assets/2.webp";
 import nameImg from "../assets/15.webp";
-import classImg from "../assets/980.webp";
 
 const sections = [
   { title: "Ученикам", text: "Мероприятия, объединения, олимпиады и школьные клубы.", to: "/news" },
@@ -95,7 +94,7 @@ export default function Home() {
             {NEWS.slice(0, 3).map((n, i) => (
               <Reveal key={n.id} delay={i * 0.1}>
                 <article className="card">
-                  {i === 0 && <img className="card-img" src={classImg} alt="Урок в школе" loading="lazy" />}
+                  {n.img && <img className="card-img" src={n.img} alt={n.title} loading="lazy" />}
                   <p className="date">{n.date}</p>
                   <h3>{n.title}</h3>
                   <p>{n.text}</p>
